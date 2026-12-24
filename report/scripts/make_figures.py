@@ -274,7 +274,7 @@ def fig_perf2():
     before = [80.78, 93.07]
     after = [99.50, 95.68]
     x = range(len(groups))
-    b1 = ax.bar([i - 0.19 for i in x], before, width=0.38, label="Truay huan luyen", color="#C9B7A6", edgecolor="#6B4A13", linewidth=1.0)
+    b1 = ax.bar([i - 0.19 for i in x], before, width=0.38, label="Trước huấn luyện", color="#C9B7A6", edgecolor="#6B4A13", linewidth=1.0)
     b2 = ax.bar([i + 0.19 for i in x], after, width=0.38, label="Sau huan luyen", color="#B5651D", edgecolor="#6B4A13", linewidth=1.0)
     for bars in (b1, b2):
         for b in bars:
@@ -325,13 +325,137 @@ def fig_structure():
     save(fig, "fig_structure.png")
 
 
+# ----------------------------------------------------------------图 8: 8 thanh phan chinh (Canva muc 02)
+def fig_components():
+    fig, ax = newFig(13.0, 6.2)
+    label(ax, 50, 96, "Thành phần chính: lõi AI & tri thức / xác thực EDA & hạ tầng", NAVY, 15)
+    ax.text(50, 89, "Theo slide nhóm (Canva) đối chiếu với mã nguồn nhánh 14b-vllm-camunda",
+            ha="center", va="center", fontsize=10, color=GREY)
+    left = [
+        ("Qwen2.5-Coder-14B-Instruct", "Sinh RTL & hợp đồng JSON | 1 GPU 48 GB BF16"),
+        ("LoRA kb4_orpo (Sinh RTL)", "ORPO từ cặp PASS/FAIL mô phỏng"),
+        ("LoRA kb3_lora_repair", "Đọc log iverilog/linter, vá lỗi cục bộ"),
+        ("vLLM + RAG VerilogDB (539 module)", "Multi-LoRA, 39-46 token/s, giảm ảo giác"),
+    ]
+    right = [
+        ("Deterministic & Python Ref Oracle", "Tự sinh vector & đáp án toán học"),
+        ("Verilog Linter + Icarus Verilog", "Bắt latch ẩn/SV, trọng tài vvp độc lập"),
+        ("Quartus II 13.0sp1 + Yosys/netlistsvg", "Cyclone II LE/FF/Fmax, vẽ SVG trên Web"),
+        ("Camunda 8 / Embedded BPMN + FastAPI", "Điều phối 5 bước & giao diện Web"),
+    ]
+    box(ax, 1.5, 74, 46, 10, "NHÓM 1 · LÕI AI & TRI THỨC", fc="#DCE9F7", ec=BLUE, fs=11, bold=True)
+    box(ax, 52.5, 74, 46, 10, "NHÓM 2 · XÁC THỰC EDA & HẠ TẦNG", fc="#DDF1E4", ec=GREEN, fs=11, bold=True)
+    for col, items, ec in ((1.5, left, BLUE), (52.5, right, GREEN)):
+        for i, (t, d) in enumerate(items):
+            y = 57 - i * 14
+            box(ax, col, y, 46, 11.5, "", fc="#F7FAFD", ec=ec, lw=1.4)
+            ax.text(col + 1.4, y + 7.6, t, ha="left", va="center", fontsize=10.2,
+                    color="#16233A", fontweight="bold", zorder=3)
+            ax.text(col + 1.4, y + 3.3, d, ha="left", va="center", fontsize=9.0,
+                    color="#5A6672", zorder=3)
+    save(fig, "fig_components.png")
+
+
+# ----------------------------------------------------------------图 9: 7 tang chuc nang (Canva muc 03)
+def fig_7layers():
+    fig, ax = newFig(12.6, 6.6)
+    label(ax, 50, 96, "Kiến trúc 7 tầng chức năng (theo slide nhóm)", NAVY, 15)
+    layers = [
+        ("Tầng 1 · Giao diện", "Web UI & CLI nhập đặc tả, chọn backend, tải gói .zip", "#E8EDF5", NAVY),
+        ("Tầng 2 · Điều phối BPMN", "Chạy 5 bước, quản lý job, giới hạn tải, ẩn API key", "#DCE9F7", BLUE),
+        ("Tầng 3 · Đặc tả & Oracle", "Domain Guard, hợp đồng JSON, Deterministic & Python Ref", "#E4E0F7", "#5B4FA0"),
+        ("Tầng 4 · Tri thức RAG", "Truy hồi 2-3 mẫu gần nhất từ 539 module, ẩn danh tên mẫu", "#F3E4F5", "#8A4F8A"),
+        ("Tầng 5 · Sinh mô hình", "Qwen 14B + Multi-LoRA (kb4_orpo, kb3_lora_repair)", "#FBE6D8", ORANGE),
+        ("Tầng 6 · Kiểm chứng EDA", "Linter tĩnh, sinh testbench, mô phỏng iverilog/vvp", "#F7F0D8", "#9A7B12"),
+        ("Tầng 7 · Phản xạ & Tổng hợp", "Sửa lỗi <=3 lượt, Quartus PPA, sơ đồ SVG/FSM & VCD", "#DDF1E4", GREEN),
+    ]
+    for i, (t, d, fc, ec) in enumerate(layers):
+        y = 76 - i * 10.6
+        box(ax, 4, y, 92, 8.6, "", fc=fc, ec=ec, lw=1.5)
+        ax.text(6, y + 4.3, t, ha="left", va="center", fontsize=10.5,
+                color=ec, fontweight="bold", zorder=3)
+        ax.text(43, y + 4.3, d, ha="left", va="center", fontsize=9.6,
+                color="#33445C", zorder=3)
+        if i < 6:
+            arrow(ax, 50, y - 0.4, 50, y - 2.0, color=ec, head=9, lw=1.3)
+    label(ax, 50, 5, "Dữ liệu đi xuống theo 7 tầng; tín hiệu lỗi từ tầng 6 quay lại tầng 5 (tối đa 3 lượt)", GREY, 9.6)
+    save(fig, "fig_7layers.png")
+
+
+# ----------------------------------------------------------------图 10: performance Canva
+def fig_perf_canva():
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.0), dpi=220)
+    labels = ["14B GPU Lab\n(9 mach Oracle)", "LoRA 7B\n(113 test, token)", "RAG + LoRA\n(6 mach unseen)"]
+    before = [7/8*100, 80.8, 33.3]
+    after = [9/9*100, 99.5, 83.3]
+    x = range(3)
+    b1 = ax1.bar([i-0.19 for i in x], before, width=0.38, label="Trước", color="#9FB6CE", edgecolor=NAVY, linewidth=1)
+    b2 = ax1.bar([i+0.19 for i in x], after, width=0.38, label="Sau", color="#2E6CA4", edgecolor=NAVY, linewidth=1)
+    for bars in (b1, b2):
+        for b in bars:
+            ax1.text(b.get_x()+b.get_width()/2, b.get_height()+1.4,
+                     f"{b.get_height():.1f}%", ha="center", va="bottom", fontsize=9.5)
+    ax1.set_ylim(0, 112)
+    ax1.set_xticks(list(x)); ax1.set_xticklabels(labels, fontsize=9.5)
+    ax1.set_ylabel("Ty le dat / chinh xac (%)", fontsize=10.5)
+    ax1.set_title("Do chinh xac (slide nhom, Canva)", fontsize=12, color=NAVY)
+    ax1.grid(axis="y", linestyle=":", alpha=0.5); ax1.set_axisbelow(True)
+    ax1.legend(fontsize=9, loc="upper left")
+
+    labels2 = ["14B GPU Lab\n(7/8 -> 9/9)", "Mach la ngoai Oracle\n(python_ref, 3/4)"]
+    vals = [72.01, 38.54]
+    bars = ax2.bar([0, 1], vals, width=0.48, color=["#B5651D", "#5A80C4"], edgecolor=NAVY, linewidth=1)
+    ax2.text(0, vals[0]+1.5, "72,01 s", ha="center", va="bottom", fontsize=10, fontweight="bold")
+    ax2.text(1, vals[1]+1.5, "38,54 s", ha="center", va="bottom", fontsize=10, fontweight="bold")
+    ax2.plot([-0.24, 0.55], [27.22, 27.22], linestyle="--", color=GREEN, linewidth=1.2)
+    ax2.text(0.72, 27.22, "Sau: 27,22 s/mach\n(2,65x nhanh hon)",
+             fontsize=9.5, color=GREEN, va="center", ha="left")
+    ax2.set_ylim(0, 88); ax2.set_xticks([0, 1]); ax2.set_xticklabels(labels2, fontsize=9.5)
+    ax2.set_ylabel("Thoi gian trung binh (giay/mach)", fontsize=10.5)
+    ax2.set_title("Toc do suy luan (slide nhom, Canva)", fontsize=12, color=NAVY)
+    ax2.grid(axis="y", linestyle=":", alpha=0.5); ax2.set_axisbelow(True)
+    fig.tight_layout()
+    path = os.path.join(ASSETS, "fig_perf_canva.png")
+    fig.savefig(path, dpi=220, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print("OK fig_perf_canva.png")
+
+
+# ----------------------------------------------------------------图 11: PPA
+def fig_ppa():
+    fig, ax = plt.subplots(figsize=(9.6, 4.6), dpi=220)
+    circuits = ["dem_bit1_8bit\n(To hop)", "alu_4bit\n(To hop)", "phat_hien_1011\n(FSM)", "may_ban_nuoc\n(FSM)"]
+    le = [12, 17, 4, 17]
+    ff = [0, 0, 4, 6]
+    x = range(4)
+    b1 = ax.bar([i-0.19 for i in x], le, width=0.38, label="LE (Logic Element)", color="#2E6CA4", edgecolor=NAVY, linewidth=1)
+    b2 = ax.bar([i+0.19 for i in x], ff, width=0.38, label="FF (Flip-Flop)", color="#B5651D", edgecolor="#6B4A13", linewidth=1)
+    for bars in (b1, b2):
+        for b in bars:
+            ax.text(b.get_x()+b.get_width()/2, b.get_height()+0.35, str(int(b.get_height())),
+                    ha="center", va="bottom", fontsize=10)
+    ax.set_ylim(0, 22); ax.set_xticks(list(x)); ax.set_xticklabels(circuits, fontsize=10)
+    ax.set_ylabel("So luong tai nguyen", fontsize=11)
+    ax.set_title("Tai nguyen FPGA Cyclone II (Quartus II 13.0sp1 - slide nhom)", fontsize=12, color=NAVY, pad=10)
+    ax.grid(axis="y", linestyle=":", alpha=0.5); ax.set_axisbelow(True)
+    ax.legend(fontsize=9.5, loc="upper right")
+    fig.tight_layout()
+    path = os.path.join(ASSETS, "fig_ppa.png")
+    fig.savefig(path, dpi=220, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print("OK fig_ppa.png")
+
+
 if __name__ == "__main__":
+    fig_structure()
+    fig_components()
+    fig_7layers()
     fig_pipeline()
     fig_bpmn()
     fig_backend()
     fig_fsm()
     fig_verification()
-    fig_perf1()
+    fig_perf_canva()
     fig_perf2()
-    fig_structure()
+    fig_ppa()
     print("DONE figures in", ASSETS)

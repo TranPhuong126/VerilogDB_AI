@@ -49,7 +49,7 @@ for s in ("Heading 1", "Heading 2", "Heading 3", "Caption"):
 
 texts = [p.text for p in doc.paragraphs]
 full = "\n".join(texts)
-check("Chương 1." in full and "Chương 6." in full, "Du 6 chuong")
+check(all(("Mục 0%d." % i) in full for i in range(1, 8)), "Du 7 muc theo slide Canva")
 cap_fig = sum(1 for t in texts if t.startswith("Hình ") and "." in t[:12])
 cap_tab = sum(1 for t in texts if t.startswith("Bảng ") and "." in t[:12])
 check(cap_fig >= 8, "So caption hinh >= 8 (thay %d)" % cap_fig)
@@ -68,10 +68,10 @@ check(not bad, "Khong con ky tu Markdown/LaTeX/CJK tho: " + str(sorted(set(bad))
 if os.path.exists(PDF):
     import pymupdf
     d = pymupdf.open(PDF)
-    check(18 <= d.page_count <= 32, "So trang PDF 20-30 (thay %d)" % d.page_count)
+    check(20 <= d.page_count <= 30, "So trang PDF 20-30 (thay %d)" % d.page_count)
     ptext = "\n".join(page.get_text() for page in d)
     for key in ("Mục lục", "Danh mục hình", "Danh mục bảng", "Danh mục chữ viết tắt",
-                "Chương 1.", "Chương 6.", "TS. Trần Thị Điểm"):
+                "Mục 01.", "Mục 07.", "TS. Trần Thị Điểm", "9/9", "27,22", "4.656"):
         check(key in ptext, "PDF co: " + key)
     # kiem tra TOC co so trang (chuoi "...." va so)
     check(ptext.count("...") >= 5 or "......" in ptext, "TOC co dau cham dan")

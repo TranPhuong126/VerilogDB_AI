@@ -1,47 +1,39 @@
 # Báo cáo cuối kỳ - Thiết kế luận lý số (CSE3036)
 
-Thư mục này chứa báo cáo cuối kỳ môn **Thiết kế luận lý số**, Trường Đại học Việt Nhật - ĐHQGHN, năm học 2026. Đề tài: phân tích, triển khai và đánh giá hệ thống **VerilogDB-AI** trên nhánh `14b-vllm-camunda`.
+Bản viết lại theo đúng **7 mục của slide nhóm trên Canva**, lấy số liệu mới từ slide làm nguồn chính và đối chiếu với mã nguồn repo nguồn.
+
+## Nguồn chính
+
+- Slide nhóm: "Hệ thống tự động sinh & kiểm chứng mạch số (Spec-to-RTL) - Nền tảng VerilogDB-AI", 11 trang: https://www.canva.com/design/DAHeYi5T2wE/CIKskc2O32kioJOhi_JdQA/view
+- Repo nguồn: https://github.com/trnam41/VerilogDB-AI, nhánh `14b-vllm-camunda`, commit `6f754165f2e259d3edb8da9af6d7369784f178cc`
+- Đóng góp ghi nhận: mã nguồn lõi - Nguyễn Lâm Giang; nâng cấp lên 14B - Nguyễn Trung Nam.
+
+Cấu trúc 7 mục: (01) Tổng quan đề tài; (02) Thành phần chính của mô hình; (03) Phân tích các tầng chức năng; (04) Tương tác giữa các tầng; (05) Tổng hợp đo hiệu năng; (06) Kiến trúc Testbench; (07) Kiểm thử, chống rò rỉ & phân tích lỗi; Kết luận và Đề xuất.
 
 ## Tệp đầu ra
 
 | Tệp | Mô tả |
 | --- | --- |
-| `bao-cao-thiet-ke-luan-ly-so.docx` | Bản Word, 30 trang, A4 dọc, có TOC/LOF/LOT tự động |
+| `bao-cao-thiet-ke-luan-ly-so.docx` | Bản Word, 27 trang, A4 dọc, TOC/LOF/LOT tự động |
 | `bao-cao-thiet-ke-luan-ly-so.pdf` | Bản PDF đối chiếu, xuất từ bản Word sau khi cập nhật field |
-| `assets/` | Ảnh chụp giao diện, biểu trưng VJU và các sơ đồ tự vẽ |
+| `assets/` | Ảnh chụp giao diện, biểu trưng VJU và 11 sơ đồ/biểu đồ tự vẽ |
 | `scripts/` | Script tạo hình, tạo DOCX, cập nhật field/export PDF và kiểm tra |
 | `KIEM_TRA.md` | Biên bản tự kiểm tra trước khi push |
-
-## Nguồn dữ liệu
-
-- Repo nguồn: https://github.com/trnam41/VerilogDB-AI
-- Nhánh: `14b-vllm-camunda`
-- Commit khảo sát: `6f754165f2e259d3edb8da9af6d7369784f178cc`
-- repo đích: https://github.com/TranPhuong126/VerilogDB_AI
-
-Mọi số liệu trong báo cáo đều được gắn nguồn: README.md, các tệp JSON trong `training/artifacts/` và `knowledge_base/`, hoặc phép tự đo được mô tả trong Phụ lục A. Các giá trị không có trong repo được ghi là "không có" thay vì ước lượng.
 
 ## Tái lập
 
 ```powershell
-# 1. Tao cac hinh (can matplotlib)
 python report/scripts/make_figures.py
-
-# 2. Tao DOCX (can python-docx >= 1.2)
 python report/scripts/make_document.py
-
-# 3. Cap nhat TOC/LOF/LOT va xuat PDF (can Microsoft Word)
 powershell -ExecutionPolicy Bypass -File report\scripts\finalize.ps1
 powershell -ExecutionPolicy Bypass -File report\scripts\export_final.ps1
-
-# 4. Kiem tra
 python report/scripts/verify.py
 ```
 
-Lưu ý: `finalize.ps1` cập nhật field và lưu DOCX; `export_final.ps1` mở lại DOCX ở chế độ read-only để xuất PDF. Tách hai bước vì Word có thể treo nếu cập nhật field và xuất PDF trong cùng một phiên làm việc.
+`finalize.ps1` cập nhật TOC/LOF/LOT và lưu DOCX; `export_final.ps1` mở lại DOCX ở chế độ read-only để xuất PDF (tách hai bước để tránh Word treo khi vừa cập nhật field vừa xuất PDF).
 
-## Trang bìa và thông tin cần bổ sung
+## Nội dung cần xác nhận thủ công
 
-- Tên giảng viên hướng dẫn (TS. Trần Thị Điểm) được lấy từ báo cáo giữa kỳ CSE3036 của nhóm; cần xác nhận lại trước khi nộp.
-- Mã sinh viên của 5 thành viên chưa được cung cấp, để ký hiệu `...` trong Bảng 0.1.
-- Phân công trong Bảng 0.1 là phân công trình bày chương, không khẳng định đóng góp mã nguồn.
+- Tên giảng viên hướng dẫn (TS. Trần Thị Điểm) lấy từ báo cáo giữa kỳ CSE3036.
+- Mã sinh viên của 5 thành viên còn lại để `...` trong Bảng 0.1.
+- Bảng 5.4 đối chiếu số liệu slide Canva (mới) với README.md (cũ); nếu giảng viên yêu cầu chỉ dùng một nguồn, điều chỉnh tại `scripts/make_document.py`.
